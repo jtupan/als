@@ -181,8 +181,7 @@
   @media (hover:hover){.person:hover .avatar{background:var(--accent);color:#06080c;border-color:var(--accent);box-shadow:var(--glow);transform:rotate(-8deg) scale(1.05)}}
   .person h5{font-size:15px;font-weight:500;line-height:1.35}
   .person p{font-size:13px;color:var(--ink-3);margin-top:4px;line-height:1.45}
-  .people-grid::after{content:"";background:var(--paper)}
-  @media (max-width:900px){.people-grid{grid-template-columns:repeat(2,1fr)}.people-grid::after{display:none}}
+  @media (max-width:900px){.people-grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:560px){.people-grid{grid-template-columns:1fr}}
 
   /* ---------- footer ---------- */
@@ -373,6 +372,7 @@ const DATES = { 1: "2026-12-15", 2: "2026-12-16" };
 const P = {
   ibanes:  { name:"Mr. Edgardo D. Ibañez", role:"Education Program Supervisor" },
   tupan:   { name:"Mr. Jofred S. Tupan, MT", role:"UITC Administrator, DPO · TUP Visayas" },
+  delumpa: { name:"Dr. Patrick John Delumpa, PME", role:"Assistant Director for Academic Affairs · TUP Visayas" },
   faciolan:{ name:"Engr. Christopher S. Faciolan", role:"PECE, MT, MECE" },
   pitong:  { name:"Engr. Rhemjohn Dave Pitong", role:"Resource Speaker" },
   alayaay: { name:"Mr. Randell Alaya-ay", role:"Resource Speaker" },
@@ -387,7 +387,7 @@ const PROGRAM = {
     { label:"Opening Program", items:[
       { t:"8:00", end:"8:10", h:"Registration", type:"e" },
       { t:"8:10", end:"8:20", h:"Welcome Remarks", who:["Mr. Edgardo D. Ibañez","Education Program Supervisor"], type:"e" },
-      { t:"8:20", end:"8:30", h:"Opening Message", who:["Mr. Jofred S. Tupan, MT","UITC Administrator, DPO"], type:"e" }
+      { t:"8:20", end:"8:30", h:"Opening Message", who:["Dr. Patrick John Delumpa, PME","Assistant Director for Academic Affairs, TUP Visayas"], type:"e" }
     ]},
     { label:"Training Sessions", items:[
       { t:"8:30", end:"10:00", tag:"Module 1", h:"Basic Networking", who:["Engr. Christopher S. Faciolan","PECE, MT, MECE"], type:"s" },
@@ -454,7 +454,7 @@ for (const d of [1,2]) {
 }
 
 /* ================= RENDER PEOPLE ================= */
-const initials = n => n.replace(/^(Mr\.|Ms\.|Engr\.)\s*/,"").split(/[\s,]+/).filter(w=>/^[A-ZÑ]/.test(w) && !/^(MT|PECE|MECE|DPO|Jr\.?)$/.test(w)).map(w=>w[0]).filter((_, i, a) => i===0 || i===a.length-1).join("");
+const initials = n => n.replace(/^(Mr\.|Ms\.|Mrs\.|Dr\.|Engr\.)\s*/,"").split(/[\s,]+/).filter(w=>/^[A-ZÑ]/.test(w) && !/^(MT|PME|PECE|MECE|DPO|Jr\.?)$/.test(w)).map(w=>w[0]).filter((_, i, a) => i===0 || i===a.length-1).join("");
 document.getElementById("people-grid").innerHTML = Object.values(P).map((p,i) => `
   <div class="person reveal" style="--d:${(i%3)*0.08}s">
     <div class="avatar">${initials(p.name)}</div>
